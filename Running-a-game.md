@@ -27,8 +27,11 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 (master)     $ buildbot start buildbot-master  # start the master => will start running rounds
 ```
 
-# In place restart without losing data (if something seems to be broken)
+# What if it's broken?
 
+Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. If something isn't green, look at its logs to find out why.
+
+Both the master and the webserver can be restarted in place without losing data:
 ```sh
 (webserver)  kill webserver; $ python ./webserver
 (master)     $ buildbot restart buildbot-master
