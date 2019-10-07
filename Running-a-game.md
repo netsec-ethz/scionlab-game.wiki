@@ -1,17 +1,42 @@
 See [[Setting up the game infrastructure]] if you want to create a new environment from scratch instead of working with the one we already have.
 
-TODO explain this:
+During the game, we need to manage the **webserver** (which provides the front-end for users and calculates scores) and the **master** (which coordinates the execution of rounds).
+
+In the following, I indicate with `(master)` or `(webserver)` where to run the commands. (The webserver commands, i.e. `scionlab.sh`, can actually be run from a remote machine, assuming that the secrets are set up.)
+
+The commands need to be run within the respective virtualenv: run `pipenv shell` in the `master/` and `webserver/` directory respectively, or prefix everything with `pipenv run`. Also make sure you've set up the environment variables: see `example.env` in `master/` and `webserver/`.
+
+# Clearing the state / removing data from a previous run
+
+```sh
+(master)     $ rm buildbot-master/state.sqlite   # removes the buildbot database
+(master)     $ buildbot upgrade buildbot-master  # prepares the buildbot database
+(webserver)  $ rm -rf teams/ configs/ rounds/    # removes team data from webserver
+```
+
+# Starting a contest
+
+```sh
+(webserver)  $ python ./webserver.py           # run the webserver; run the rest in a new window
+(webserver)  $ ./scionlab.sh manage signup     # enable signup
+             # now users can sign up using: $ ./scionlab.sh signup username
+(webserver)  $ ./scionlab.sh manage signup     # disable signup
+(webserver)  $ ./scionlab.sh manage teams      # create the teams/ folder (holds team data)
+(webserver)  $ ./scionlab.sh manage config     # generate the configs/ folder (holds round configs)
+             # now users can submit their code by running: $ ./scionlab.sh submit myprog.py
+(master)     $ buildbot start buildbot-master  # start the master => will start running rounds
+```
+
+# In place restart without losing data (if something seems to be broken)
+
+```sh
+(webserver)  kill webserver; $ python ./webserver
+(master)     $ buildbot restart buildbot-master
+```
+
+# Stopping a contest
 
 ```
-(master)     buildbot stop buildbot-master
-(master)     rm buildbot-master/state.sqlite
-(master)     buildbot upgrade buildbot-master
-(webserver)  python ./webserver.py
-(webs-shell) ./scionlab.sh manage signup
->>>          ./scionlab.sh signup kamila
-(webs-shell) ./scionlab.sh manage signup
-(webs-shell) ./scionlab.sh manage teams
-(webs-shell) ./scionlab.sh manage config
-(master)     buildbot start buildbot-master
->>>          ./scionlab.sh submit thingy.py
+(master)     $ buildbot stop buildbot-master
+(webserver)  kill webserver
 ```
