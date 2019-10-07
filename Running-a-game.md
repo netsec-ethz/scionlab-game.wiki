@@ -7,9 +7,10 @@ During the game, we need to manage:
 
 These run on the same machine, but are separate and only share data via the filesystem.
 
+We run both of these from a single clone of this repository: we clone the repo to `~/scionlab-workshop` and run the webserver from `~/scionlab-workshop/webserver` and the master from `~/scionlab-workshop/master`.
 In the following, I indicate with `(master)` or `(webserver)` where to run the commands. (The webserver commands, i.e. `scionlab.sh`, can actually be run from a remote machine, assuming that the environment variables are set up.)
 
-The commands need to be run within the respective virtualenv: run `pipenv shell` in the `master/` and `webserver/` directory respectively, or prefix everything with `pipenv run`. Also make sure you've set up the environment variables: see `example.env` in `master/` and `webserver/`.
+The commands need to be run within the respective virtualenv: run `pipenv shell` in the `master/` and `webserver/` directories respectively, or prefix everything with `pipenv run`. Also make sure you've set up the environment variables: see `.env` (or `example.env`) in `master/` and `webserver/`.
 
 # Clearing the state / removing data from a previous run
 
@@ -34,7 +35,7 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 
 # What if it's broken?
 
-Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. If something isn't green, look at its logs to find out why.
+Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. If something isn't green, look at its logs to find out why. If rounds aren't starting, check the status of the workers (under "Builds > Workers" in the left sidebar).
 
 Both the master and the webserver can be restarted in place without losing data:
 ```sh
