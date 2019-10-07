@@ -2,7 +2,7 @@ See [[Setting up the game infrastructure]] if you want to create a new environme
 
 During the game, we need to manage the **webserver** (which provides the front-end for users and calculates scores) and the **master** (which coordinates the execution of rounds).
 
-In the following, I indicate with `(master)` or `(webserver)` where to run the commands. (The webserver commands, i.e. `scionlab.sh`, can actually be run from a remote machine, assuming that the secrets are set up.)
+In the following, I indicate with `(master)` or `(webserver)` where to run the commands. (The webserver commands, i.e. `scionlab.sh`, can actually be run from a remote machine, assuming that the environment variables are set up.)
 
 The commands need to be run within the respective virtualenv: run `pipenv shell` in the `master/` and `webserver/` directory respectively, or prefix everything with `pipenv run`. Also make sure you've set up the environment variables: see `example.env` in `master/` and `webserver/`.
 
