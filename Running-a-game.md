@@ -10,7 +10,7 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 
 ```sh
 (master)     $ rm buildbot-master/state.sqlite   # removes the buildbot database
-(webserver)  $ rm -rf teams/ configs/ rounds/    # removes team data from webserver
+(webserver)  $ rm -rf teams/ configs/ rounds/    # removes data from webserver
 ```
 
 # Starting a contest
