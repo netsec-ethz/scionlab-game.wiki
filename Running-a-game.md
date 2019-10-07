@@ -16,15 +16,15 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 # Starting a contest
 
 ```sh
-(webserver)  $ python ./webserver.py           # run the webserver
-(webserver)  $ ./scionlab.sh manage signup     # enable signup
+(webserver)  $ python ./webserver.py             # run the webserver
+(webserver)  $ ./scionlab.sh manage signup       # enable signup
              # now users can sign up using: $ ./scionlab.sh signup username
-(webserver)  $ ./scionlab.sh manage signup     # disable signup
-(webserver)  $ ./scionlab.sh manage teams      # create the teams/ folder
-(webserver)  $ ./scionlab.sh manage config     # generate the round configs
+(webserver)  $ ./scionlab.sh manage signup       # disable signup
+(webserver)  $ ./scionlab.sh manage teams        # create the teams/ folder
+(webserver)  $ ./scionlab.sh manage config       # generate the round configs
              # now users can submit by running: $ ./scionlab.sh submit myprog.py
 (master)     $ buildbot upgrade buildbot-master  # prepares the buildbot database
-(master)     $ buildbot start buildbot-master  # start the master => run rounds
+(master)     $ buildbot start buildbot-master    # start the master => run rounds
 ```
 
 # What if it's broken?
