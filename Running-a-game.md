@@ -33,6 +33,8 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 (master)     $ buildbot start buildbot-master    # start the master => run rounds
 ```
 
+The current implementation runs rounds whenever the master is up. I intend to change this, so that the buildmaster can be up all the time and we can easily toggle rounds: tracking this in #23.
+
 # What if it's broken?
 
 Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. If something isn't green, look at its logs to find out why. If rounds aren't starting, check the status of the workers (under "Builds > Workers" in the left sidebar).
