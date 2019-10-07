@@ -10,7 +10,6 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 
 ```sh
 (master)     $ rm buildbot-master/state.sqlite   # removes the buildbot database
-(master)     $ buildbot upgrade buildbot-master  # prepares the buildbot database
 (webserver)  $ rm -rf teams/ configs/ rounds/    # removes team data from webserver
 ```
 
@@ -24,6 +23,7 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 (webserver)  $ ./scionlab.sh manage teams      # create the teams/ folder
 (webserver)  $ ./scionlab.sh manage config     # generate the round configs
              # now users can submit by running: $ ./scionlab.sh submit myprog.py
+(master)     $ buildbot upgrade buildbot-master  # prepares the buildbot database
 (master)     $ buildbot start buildbot-master  # start the master => run rounds
 ```
 
