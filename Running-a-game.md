@@ -1,8 +1,10 @@
 See [[Setting up the game infrastructure]] if you want to create a new environment from scratch instead of working with the one we already have.
 
 During the game, we need to manage:
+
 * the **webserver**: provides the front-end for users and calculates scores
-* the **master** (which coordinates the execution of rounds)
+* the **master**: coordinates the execution of rounds
+
 These run on the same machine, but are separate and only share data via the filesystem.
 
 In the following, I indicate with `(master)` or `(webserver)` where to run the commands. (The webserver commands, i.e. `scionlab.sh`, can actually be run from a remote machine, assuming that the environment variables are set up.)
