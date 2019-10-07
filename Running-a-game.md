@@ -1,6 +1,4 @@
-Quick reference for how to run a contest.
-
-See [[Setting up the contest infrastructure]] if you want to create a new environment from scratch instead of working with the one we already have.
+See [[Setting up the game infrastructure]] if you want to create a new environment from scratch instead of working with the one we already have.
 
 TODO explain this:
 
