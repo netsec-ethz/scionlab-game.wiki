@@ -26,7 +26,6 @@ Run `./clearstate.sh` in the top-level directory in order to clear everything, o
 (webserver)  $ ./scionlab.sh manage teams        # create the teams/ folder
 (webserver)  $ ./scionlab.sh manage config       # generate the round configs
              # now users can submit by running: $ ./scionlab.sh submit myprog.py
-(master)     $ buildbot upgrade buildbot-master  # prepares the buildbot database
 (master)     $ buildbot start buildbot-master    # start the master => run rounds
 ```
 
