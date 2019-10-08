@@ -14,10 +14,7 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 
 # Clearing the state / removing data from a previous run
 
-```sh
-(master)     $ rm buildbot-master/state.sqlite   # removes the buildbot database
-(webserver)  $ rm -rf teams/ configs/ rounds/    # removes data from webserver
-```
+Run `./clearstate.sh` in `master/` or `webserver/` or top-level directory in order to clear master or webserver or everything.
 
 # Starting a contest
 
