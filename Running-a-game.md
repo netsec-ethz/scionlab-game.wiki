@@ -14,7 +14,7 @@ The commands need to be run within the respective virtualenv: run `pipenv shell`
 
 # Clearing the state / removing data from a previous run
 
-Run `./clearstate.sh` in `master/` or `webserver/` or top-level directory in order to clear master or webserver or everything.
+Run `./clearstate.sh` in the top-level directory in order to clear everything, or inside `master/` or `webserver/` in order to clear just one component.
 
 # Starting a contest
 
