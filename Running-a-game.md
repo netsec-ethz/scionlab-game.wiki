@@ -33,7 +33,7 @@ The current implementation runs rounds whenever the master is up. I intend to ch
 
 # What if it's broken?
 
-Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. If something isn't green, look at its logs to find out why. If rounds aren't starting, check the status of the workers (under "Builds > Workers" in the left sidebar).
+Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. The most useful page is left sidebar > Builds > Builders. If something isn't green, look at its logs to find out why. If rounds aren't starting, check the status of the workers (under Builds > Workers).
 
 Both the master and the webserver can be restarted in place without losing data:
 ```sh
