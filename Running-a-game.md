@@ -18,6 +18,11 @@ Run `./clearstate.sh` in the top-level directory in order to clear everything, o
 
 # Starting a contest
 
+The buildbot master should be running all along, but if it isn't, run:
+```sh
+(master)     $ buildbot start master
+```
+
 ```sh
 (webserver)  $ python ./webserver.py             # run the webserver
 (webserver)  $ ./scionlab.sh manage signup       # enable signup
@@ -26,24 +31,21 @@ Run `./clearstate.sh` in the top-level directory in order to clear everything, o
 (webserver)  $ ./scionlab.sh manage teams        # create the teams/ folder
 (webserver)  $ ./scionlab.sh manage config       # generate the round configs
              # now users can submit by running: $ ./scionlab.sh submit myprog.py
-(master)     $ buildbot start buildbot-master    # start the master => run rounds
+(master)     $ ./run_toggle.sh                   # enable running rounds
 ```
 
-The current implementation runs rounds whenever the master is up. I intend to change this, so that the buildmaster can be up all the time and we can easily toggle rounds: tracking this in #23.
+# Stopping the contest
+
+```
+(master)     $ ./run_toggle.sh                   # toggle running rounds
+```
 
 # What if it's broken?
 
-Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. The most useful page is left sidebar > Builds > Builders. If something isn't green, look at its logs to find out why. If rounds aren't starting, check the status of the workers (under Builds > Workers).
+Check the Buildbot dashboard: accessible over HTTP on http://<master_machine>:8010/. The most useful pages are left sidebar > Builds > Builders, or left sidebar > Waterfall. If something isn't green, look at its logs to find out why. If rounds aren't starting at all, check the status of the workers (under Builds > Workers).
 
 Both the master and the webserver can be restarted in place without losing data:
 ```sh
 (webserver)  kill webserver; $ python ./webserver
 (master)     $ buildbot restart buildbot-master
-```
-
-# Stopping a contest
-
-```
-(master)     $ buildbot stop buildbot-master
-(webserver)  kill webserver
 ```
