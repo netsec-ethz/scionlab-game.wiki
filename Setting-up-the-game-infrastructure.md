@@ -1,3 +1,5 @@
+**Note that we use Ansible to manage the game infrastructure (specifically, the worker machines). This only applies to the master.** There is a script to help with test deployments, but to do the full thing, the config done in Ansible is needed.
+
 1. Clone this repo on the master machine.
 2. Create the infrastructure files, which list the source and sink machines.
    * We currently create these files from the Ansible inventory of machines:
